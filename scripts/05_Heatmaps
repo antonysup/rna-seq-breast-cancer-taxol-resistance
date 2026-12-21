@@ -1,12 +1,27 @@
+# HEATMAP VISUALIZATION AND GENE CLUSTERING
+
+#Load required libraries
 library(tidyverse)
 library(gplots)
 library(RColorBrewer)
+
+#Setting up heatmap colour palette
 myheatcolors <- rev(brewer.pal(name="RdBu", n=11))
+
+#Hierarchical clustering of genes and samples
+#Cluster genes (rows) based on Pearson correlation and samples (columns) based on Spearman correlation.
 clustRows <- hclust(as.dist(1-cor(t(diffGenes), method="pearson")), method="complete") #cluster rows by pearson correlation
 clustColumns <- hclust(as.dist(1-cor(diffGenes, method="spearman")), method="complete")
+
+#Cut the resulting tree and create colour vector for clusters.  
+#Vary the cut height (h =) to give more or fewer clusters, or use force k= number of clusters
 module.assign <- cutree(clustRows, k=2)
+
+# Now assigning a color to each module (makes it easy to identify and manipulate)
 module.color <- rainbow(length(unique(module.assign)), start=0.1, end=0.9) 
 module.color <- module.color[as.vector(module.assign)] 
+
+# Produce a static heatmap of DEGs
 heatmap.2(diffGenes, 
           Rowv=as.dendrogram(clustRows), 
           Colv=as.dendrogram(clustColumns),
@@ -15,6 +30,7 @@ heatmap.2(diffGenes,
           density.info="none", trace="none",  
           cexRow=1, cexCol=1, margins=c(8,20))
 
+# Heatmap of module 2 genes
 modulePick <- 2 
 myModule_up <- diffGenes[names(module.assign[module.assign %in% modulePick]),] 
 hrsub_up <- hclust(as.dist(1-cor(t(myModule_up), method="pearson")), method="complete") 
@@ -27,6 +43,7 @@ heatmap.2(myModule_up,
           density.info="none", trace="none", 
           RowSideColors=module.color[module.assign%in%modulePick], margins=c(8,20))
 
+# Heatmap of module 1 genes
 modulePick <- 1 
 myModule_down <- diffGenes[names(module.assign[module.assign %in% modulePick]),] 
 hrsub_down <- hclust(as.dist(1-cor(t(myModule_down), method="pearson")), method="complete") 
