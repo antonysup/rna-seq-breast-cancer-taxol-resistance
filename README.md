@@ -1,2 +1,45 @@
-
+# RNA-Seq Analysis of Paclitaxel-Resistant MCF-7 Breast Cancer Cells
+ 
+## Overview
+ 
+Paclitaxel resistance is a major challenge in breast cancer treatment. This project uses RNA-Seq to investigate the transcriptomic changes associated with paclitaxel resistance in MCF-7 breast cancer cells.
+ 
+## Objectives
+ 
+- Identify differentially expressed genes (DEGs)
+- Perform GO and pathway enrichment analysis
+- Conduct Gene Set Enrichment Analysis (GSEA) and Gene Set Variation Analysis (GSVA)
+- Identify network modules (MCODE) and hub genes (cytoHubba) in Cytoscape
+ 
+## Dataset
+ 
+Public data from the Gene Expression Omnibus (GEO). Accession: **[add GSE accession]**
+ 
+| Sample | SRA run | Group |
+|---|---|---|
+| RS19 | SRR32240819 | Paclitaxel-resistant |
+| RS20 | SRR32240820 | Paclitaxel-resistant |
+| RS21 | SRR32240821 | Paclitaxel-resistant |
+| SS25 | SRR32240825 | Parental (sensitive) |
+| SS26 | SRR32240826 | Parental (sensitive) |
+| SS27 | SRR32240827 | Parental (sensitive) |
+ 
+## Workflow
+ 
+```
+FastQC → Kallisto → tximport → Filtering and TMM normalisation → PCA
+→ limma-voom → GO / GSEA / GSVA → MCODE and cytoHubba
+```
+ 
+## Methods
+ 
+- **Quantification:** Kallisto, summarised to gene level with tximport (EnsDb.Hsapiens.v86)
+- **Filtering:** genes with CPM > 1 in at least 3 samples
+- **Normalisation:** TMM (edgeR)
+- **Differential expression:** limma-voom, resistant vs sensitive
+- **DEG thresholds:** |log2FC| ≥ 2 and BH-adjusted p < 0.01
+- **GO and pathways:** gprofiler2 (GO, KEGG, Reactome), up and down genes tested separately against all tested genes
+- **GSEA and GSVA:** clusterProfiler and GSVA with MSigDB C2 canonical pathways (v2023.2)
+- **Network analysis:** modules identified with MCODE and hub genes ranked with cytoHubba in Cytoscape
+ 
  
