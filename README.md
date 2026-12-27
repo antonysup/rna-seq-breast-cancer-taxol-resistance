@@ -43,3 +43,27 @@ FastQC → Kallisto → tximport → Filtering and TMM normalisation → PCA
 - **Network analysis:** modules identified with MCODE and hub genes ranked with cytoHubba in Cytoscape
  
  
+## Results
+
+**1,250 differentially expressed genes:** 709 upregulated and 541 downregulated in resistant cells.
+
+### PCA
+![PCA plot](results/figures/03_PCA.png)
+
+### Volcano plot
+![Volcano plot](results/figures/05_volcano.png)
+
+### Heatmap of DEGs
+![Heatmap](results/figures/06_heatmap_all_DEGs.png)
+
+### GO and pathway enrichment
+![GO enrichment](results/figures/09_GO_manhattan.png)
+
+### Network modules (MCODE)
+**Cluster 1: histone genes**
+![Cluster 1](results/figures/13_MCODE_cluster1.png)
+
+**Cluster 2: mainly interferon response genes**
+![Cluster 2](results/figures/14_MCODE_cluster2.png)
+
+All figures are in [`results/figures`](results/figures) and all tables in [`results/tables`](results/tables).
