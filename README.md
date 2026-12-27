@@ -13,7 +13,7 @@ Paclitaxel resistance is a major challenge in breast cancer treatment. This proj
  
 ## Dataset
  
-Public data from the Gene Expression Omnibus (GEO). Accession: **[add GSE accession]**
+Public data from the Gene Expression Omnibus (GEO). Accession: **GSE288840**
  
 | Sample | SRA run | Group |
 |---|---|---|
@@ -48,7 +48,7 @@ FastQC → Kallisto → tximport → Filtering and TMM normalisation → PCA
 **1,250 differentially expressed genes:** 709 upregulated and 541 downregulated in resistant cells.
 
 ### PCA
-PC1 (87.5% of variance) separates resistant from parental samples. PC2 (6.1%) mainly captures variability among the parental replicates and does not separate the groups.
+PC1 (87.5% of variance) separates resistant from sensitive samples. PC2 (6.1%) mainly captures variability among the sensitive replicates and does not separate the groups.
 ![PCA plot](results/figures/03_PCA.png)
 
 ### Volcano plot
