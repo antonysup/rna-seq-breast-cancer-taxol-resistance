@@ -58,15 +58,17 @@ The dashed vertical lines mark |log2FC| = 1; the DEG cutoff is |log2FC| > 2.
 ### Heatmap of DEGs
 ![Heatmap](results/figures/06_heatmap_all_DEGs.png)
 
-Largest expression changes
-Upregulated	log2FC	Downregulated	log2FC
-RAMP3	12.9	PSAT1	-11.4
-ABCB1	12.6	PRAME	-10.7
-CA2	11.3	IL20	-9.5
-SHH	11.1	GUCY1A3	-9.3
-CT83	10.7	BGN	-9.2
-
-ABCB1 encodes the P-glycoprotein drug efflux pump, a known mechanism of paclitaxel resistance.
+### Largest expression changes
+ 
+| Upregulated | log2FC | Downregulated | log2FC |
+|---|---|---|---|
+| RAMP3 | 12.9 | PSAT1 | -11.4 |
+| ABCB1 | 12.6 | PRAME | -10.7 |
+| CA2 | 11.3 | IL20 | -9.5 |
+| SHH | 11.1 | GUCY1A3 | -9.3 |
+| CT83 | 10.7 | BGN | -9.2 |
+ 
+*ABCB1* encodes the P-glycoprotein drug efflux pump, a known mechanism of paclitaxel resistance.
 
 ### GO and pathway enrichment
 Upregulated genes: cell periphery, plasma membrane, cell adhesion, extracellular matrix and development terms.
