@@ -86,6 +86,8 @@ Enriched in parental cells (3): monoamine GPCRs, amine ligand-binding receptors 
 ### GSVA
 The table lists 50 gene sets ranked by log fold change, of which 36 have adjusted p < 0.05. Interferon-related sets are among the top hits.
 
+![GSVA](results/figures/12_GSVA_heatmap.png)
+
 
 ### Network modules (MCODE)
 **Cluster 1: histone genes**
