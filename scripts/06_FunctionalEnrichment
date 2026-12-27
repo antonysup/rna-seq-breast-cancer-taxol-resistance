@@ -9,14 +9,21 @@ library(GSEABase) #functions and methods for Gene Set Enrichment Analysis
 library(Biobase) #base functions for bioconductor; required by GSEABase
 library(gprofiler2) #tools for accessing the GO enrichment results using g:Profiler web resources
 
-# use topTable result to pick the top genes for carrying out a Gene Ontology (GO) enrichment analysis
-myTopHits <- topTable(ebFit, adjust ="BH", coef=1, number=50, sort.by="logFC")
+#GO Enrichment
 
 # use the 'gost' function from the gprofiler2 package to run GO enrichment analysis
-gost.res <- gost(rownames(myTopHits), organism = "hsapiens", correction_method = "fdr")
+up   <- rownames(diffGenes)[results[results[,1] != 0, 1] == 1]
+down <- rownames(diffGenes)[results[results[,1] != 0, 1] == -1]
+length(up); length(down)
+
+go.res <- gost(list(up = up, down = down), organism = "hsapiens",
+               correction_method = "fdr",
+               custom_bg = rownames(v.DEGList.filtered.norm$E),
+               sources = c("GO:BP", "GO:CC", "GO:MF", "KEGG", "REAC"))
 
 # produce an interactive manhattan plot of enriched GO terms
-gostplot(gost.res, interactive = TRUE, capped = TRUE)
+gostplot(go.res, interactive = TRUE)
+p.go <- gostplot(go.res, interactive = FALSE)
 
 # clusterProfiler for GSEA
 
@@ -120,4 +127,4 @@ heatmap.2(diffSets.C2CP,
           Colv=NA,
           col=myheatcol, scale="row",
           density.info="none", trace="none",
-          cexRow=0.9, cexCol=1, margins=c(10,14)
+          cexRow=0.9, cexCol=1, margins=c(10,14))
