@@ -93,10 +93,11 @@ The table lists 50 gene sets ranked by log fold change, of which 36 have adjuste
 **Cluster 1: histone genes**
 ![Cluster 1](results/figures/13_MCODE_cluster1.png)
 
+
 **Cluster 2: mainly interferon response genes**
 ![Cluster 2](results/figures/14_MCODE_cluster2.png)
 
-All figures are in [`results/figures`](results/figures) and all tables in [`results/tables`](results/tables).
+All figures are in [`results/figures`](results/figures) and all tables are in [`results/tables`](results/tables).
 
 ### Limitations
 The analysis uses three samples per group from one cell line, and the findings have not been experimentally validated here.
