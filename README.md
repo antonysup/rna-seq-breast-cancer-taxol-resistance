@@ -13,7 +13,7 @@ Paclitaxel resistance is a major challenge in breast cancer treatment. This proj
  
 ## Dataset
  
-Public data from the Gene Expression Omnibus (GEO). Accession: **[add GSE accession]**
+Public data from the Gene Expression Omnibus (GEO). Accession: **GSE288840**
  
 | Sample | SRA run | Group |
 |---|---|---|
