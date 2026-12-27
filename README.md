@@ -81,6 +81,8 @@ Downregulated genes: plasma membrane and G protein-coupled receptor signalling t
 Enriched in resistant cells (10), including interferon α/β signalling, extracellular matrix organisation and degradation, and keratinisation.
 Enriched in parental cells (3): monoamine GPCRs, amine ligand-binding receptors and rRNA processing.
 
+![GSEA](results/figures/11_GSEA_bubble.png)
+
 ### GSVA
 The table lists 50 gene sets ranked by log fold change, of which 36 have adjusted p < 0.05. Interferon-related sets are among the top hits.
 
